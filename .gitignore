@@ -24,6 +24,8 @@ node_modules/
 dist/
 build/
 site/
+*.min.js.map
+*.min.css.map
 .agents/workflows/sync-docs.md
 .agents
 
