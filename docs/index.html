@@ -57,6 +57,10 @@
   <!-- 🛡️ Sentinel: Added form-action and upgrade-insecure-requests to CSP for defense-in-depth against data exfiltration and mixed content -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api.github.com; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Sentinel: prevent clickjacking and MIME sniffing -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
 
   </head>
   
@@ -93,7 +97,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="." title="VibeNVR Documentation" class="md-header__button md-logo" aria-label="VibeNVR Documentation" data-md-component="logo">
       
-  <img src="assets/logo.png" alt="logo" width="1024" height="1024">
+  <img src="assets/logo.png" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -675,7 +679,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="." title="VibeNVR Documentation" class="md-nav__button md-logo" aria-label="VibeNVR Documentation" data-md-component="logo">
       
-  <img src="assets/logo.png" alt="logo" width="1024" height="1024">
+  <img src="assets/logo.png" alt="logo">
 
     </a>
     VibeNVR Documentation

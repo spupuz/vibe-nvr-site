@@ -59,6 +59,10 @@
   <!-- 🛡️ Sentinel: Added form-action and upgrade-insecure-requests to CSP for defense-in-depth against data exfiltration and mixed content -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://api.github.com; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Sentinel: prevent clickjacking and MIME sniffing -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
 
   </head>
   
@@ -1265,6 +1269,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#detection-schedule-working-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      Detection Schedule (Working Schedule)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detection Schedule (Working Schedule)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiple-windows-overnight-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multiple Windows &amp; Overnight Schedules
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pro-tips" class="md-nav__link">
     <span class="md-ellipsis">
       💡 Pro Tips
@@ -1593,6 +1621,30 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#detection-schedule-working-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      Detection Schedule (Working Schedule)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detection Schedule (Working Schedule)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiple-windows-overnight-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multiple Windows &amp; Overnight Schedules
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pro-tips" class="md-nav__link">
     <span class="md-ellipsis">
       💡 Pro Tips
@@ -1785,6 +1837,17 @@ The complete recording lifecycle transition is: <strong><code>AI: PERSON</code><
 <p>[!TIP]
 For full documentation on setting up <strong>AI detection</strong> with a <strong>Google Coral Edge TPU</strong>, including Docker Compose configuration and Proxmox LXC USB passthrough, see the dedicated <strong><a href="../AI-Detection/">AI Object Detection Guide</a></strong>.</p>
 </blockquote>
+<hr />
+<h2 id="detection-schedule-working-schedule">Detection Schedule (Working Schedule)</h2>
+<p>In the <strong>Motion Detection</strong> tab, <strong>Motion Schedule Mode</strong> controls when motion detection is active:
+- <strong>Always</strong>: Motion detection runs 24/7.
+- <strong>Working Schedule</strong>: Motion detection is active only during the configured weekly time windows.
+- <strong>Manual Toggle</strong>: Controlled manually.</p>
+<h3 id="multiple-windows-overnight-schedules">Multiple Windows &amp; Overnight Schedules</h3>
+<p>When <strong>Working Schedule</strong> is selected, each day of the week supports:
+- <strong>Multiple Active Windows</strong>: Click the <strong><code>+</code></strong> button next to a day's time range to add additional active windows (for example, <code>00:00 – 08:00</code> and <code>17:00 – 23:59</code> on the same day).
+- <strong>Overnight Schedules</strong>: If a window's start time is later than its end time (for example, <code>17:00 – 08:00</code>), the editor displays an <strong><code>Overnight (+1d)</code></strong> badge. Detection remains active from <code>17:00</code> until midnight on that day and automatically continues from <code>00:00</code> to <code>08:00</code> on the following day.
+- <strong>Copy Mon to All</strong>: Copies Monday's active state and all configured time windows to every other day of the week.</p>
 <hr />
 <h2 id="pro-tips">💡 Pro Tips</h2>
 <h3 id="scaling-privacy-masks">Scaling Privacy Masks</h3>
