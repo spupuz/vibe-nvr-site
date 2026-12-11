@@ -7,7 +7,7 @@
         <div class="gallery-wrapper">
             <div class="gallery-scroll">
                 <!-- Dashboard -->
-                <button class="gallery-item" type="button" aria-label="View Dashboard fullscreen" title="View Dashboard fullscreen (Enter)" onclick="openLightbox('assets/dashboard.webp', 'Dashboard')">
+                <button class="gallery-item" type="button" data-src="assets/dashboard.webp" data-alt="Dashboard" aria-label="View Dashboard fullscreen" title="View Dashboard fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/dashboard.webp" alt="" aria-hidden="true" width="2222" height="1182">
                     </div>
@@ -16,7 +16,7 @@
                 </button>
 
                 <!-- Live View -->
-                <button class="gallery-item" type="button" aria-label="View Live View fullscreen" title="View Live View fullscreen (Enter)" onclick="openLightbox('assets/live_view.webp', 'Live View')">
+                <button class="gallery-item" type="button" data-src="assets/live_view.webp" data-alt="Live View" aria-label="View Live View fullscreen" title="View Live View fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/live_view.webp" alt="" aria-hidden="true" width="2745" height="1751">
                     </div>
@@ -25,7 +25,7 @@
                 </button>
 
                 <!-- Timeline -->
-                <button class="gallery-item" type="button" aria-label="View Recordings Timeline fullscreen" title="View Recordings Timeline fullscreen (Enter)" onclick="openLightbox('assets/timeline.webp', 'Recordings Timeline')">
+                <button class="gallery-item" type="button" data-src="assets/timeline.webp" data-alt="Recordings Timeline" aria-label="View Recordings Timeline fullscreen" title="View Recordings Timeline fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/timeline.webp" alt="" aria-hidden="true" width="2745" height="1557">
                     </div>
@@ -33,7 +33,7 @@
                 </button>
 
                 <!-- Cameras -->
-                <button class="gallery-item" type="button" aria-label="View Camera Management fullscreen" title="View Camera Management fullscreen (Enter)" onclick="openLightbox('assets/cameras.webp', 'Camera Management')">
+                <button class="gallery-item" type="button" data-src="assets/cameras.webp" data-alt="Camera Management" aria-label="View Camera Management fullscreen" title="View Camera Management fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/cameras.webp" alt="" aria-hidden="true" width="2745" height="1608">
                     </div>
@@ -42,7 +42,7 @@
                 </button>
 
                 <!-- System Settings -->
-                <button class="gallery-item" type="button" aria-label="View System Settings fullscreen" title="View System Settings fullscreen (Enter)" onclick="openLightbox('assets/settings_system.webp', 'System Settings')">
+                <button class="gallery-item" type="button" data-src="assets/settings_system.webp" data-alt="System Settings" aria-label="View System Settings fullscreen" title="View System Settings fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/settings_system.webp" alt="" aria-hidden="true" width="2139" height="1211">
                     </div>
@@ -50,7 +50,7 @@
                 </button>
 
                 <!-- Storage Settings -->
-                <button class="gallery-item" type="button" aria-label="View Storage Settings fullscreen" title="View Storage Settings fullscreen (Enter)" onclick="openLightbox('assets/settings_storage.webp', 'Storage Settings')">
+                <button class="gallery-item" type="button" data-src="assets/settings_storage.webp" data-alt="Storage Settings" aria-label="View Storage Settings fullscreen" title="View Storage Settings fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/settings_storage.webp" alt="" aria-hidden="true" width="2745" height="1751">
                     </div>
@@ -59,7 +59,7 @@
                 </button>
 
                 <!-- User Settings -->
-                <button class="gallery-item" type="button" aria-label="View User Management fullscreen" title="View User Management fullscreen (Enter)" onclick="openLightbox('assets/settings_users.webp', 'User Management')">
+                <button class="gallery-item" type="button" data-src="assets/settings_users.webp" data-alt="User Management" aria-label="View User Management fullscreen" title="View User Management fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/settings_users.webp" alt="" aria-hidden="true" width="2745" height="1751">
                     </div>
@@ -67,7 +67,7 @@
                 </button>
 
                 <!-- Scanner -->
-                <button class="gallery-item" type="button" aria-label="View Camera Scanner fullscreen" title="View Camera Scanner fullscreen (Enter)" onclick="openLightbox('assets/camera_scanner.webp', 'Camera Scanner')">
+                <button class="gallery-item" type="button" data-src="assets/camera_scanner.webp" data-alt="Camera Scanner" aria-label="View Camera Scanner fullscreen" title="View Camera Scanner fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/camera_scanner.webp" alt="" aria-hidden="true" width="2222" height="1182">
                     </div>
@@ -76,7 +76,7 @@
                 </button>
 
                 <!-- Groups -->
-                <button class="gallery-item" type="button" aria-label="View Camera Groups fullscreen" title="View Camera Groups fullscreen (Enter)" onclick="openLightbox('assets/camera_groups.webp', 'Camera Groups')">
+                <button class="gallery-item" type="button" data-src="assets/camera_groups.webp" data-alt="Camera Groups" aria-label="View Camera Groups fullscreen" title="View Camera Groups fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/camera_groups.webp" alt="" aria-hidden="true" width="2222" height="1182">
                     </div>
@@ -84,7 +84,7 @@
                 </button>
 
                 <!-- Logs -->
-                <button class="gallery-item" type="button" aria-label="View System Logs fullscreen" title="View System Logs fullscreen (Enter)" onclick="openLightbox('assets/logs.webp', 'System Logs')">
+                <button class="gallery-item" type="button" data-src="assets/logs.webp" data-alt="System Logs" aria-label="View System Logs fullscreen" title="View System Logs fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/logs.webp" alt="" aria-hidden="true" width="2222" height="1182">
                     </div>
@@ -92,7 +92,7 @@
                 </button>
 
                 <!-- Login -->
-                <button class="gallery-item" type="button" aria-label="View Login Page fullscreen" title="View Login Page fullscreen (Enter)" onclick="openLightbox('assets/login.webp', 'Login Page')">
+                <button class="gallery-item" type="button" data-src="assets/login.webp" data-alt="Login Page" aria-label="View Login Page fullscreen" title="View Login Page fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/login.webp" alt="" aria-hidden="true" width="2745" height="1751">
                     </div>
@@ -100,7 +100,7 @@
                 </button>
 
                 <!-- ONVIF Config -->
-                <button class="gallery-item" type="button" aria-label="View ONVIF Config fullscreen" title="View ONVIF Config fullscreen (Enter)" onclick="openLightbox('assets/camera_config_onvif.webp', 'ONVIF Config')">
+                <button class="gallery-item" type="button" data-src="assets/camera_config_onvif.webp" data-alt="ONVIF Config" aria-label="View ONVIF Config fullscreen" title="View ONVIF Config fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/camera_config_onvif.webp" alt="" aria-hidden="true" width="2496" height="1340">
                     </div>
@@ -108,7 +108,7 @@
                 </button>
 
                 <!-- PTZ Controls -->
-                <button class="gallery-item" type="button" aria-label="View PTZ Controls fullscreen" title="View PTZ Controls fullscreen (Enter)" onclick="openLightbox('assets/liveview_ptz_home.webp', 'PTZ Controls')">
+                <button class="gallery-item" type="button" data-src="assets/liveview_ptz_home.webp" data-alt="PTZ Controls" aria-label="View PTZ Controls fullscreen" title="View PTZ Controls fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/liveview_ptz_home.webp" alt="" aria-hidden="true" width="2496" height="1340">
                     </div>
@@ -116,7 +116,7 @@
                 </button>
 
                 <!-- About -->
-                <button class="gallery-item" type="button" aria-label="View About VibeNVR fullscreen" title="View About VibeNVR fullscreen (Enter)" onclick="openLightbox('assets/about.webp', 'About VibeNVR')">
+                <button class="gallery-item" type="button" data-src="assets/about.webp" data-alt="About VibeNVR" aria-label="View About VibeNVR fullscreen" title="View About VibeNVR fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/about.webp" alt="" aria-hidden="true" width="2222" height="1182">
                     </div>
@@ -124,7 +124,7 @@
                 </button>
 
                 <!-- Privacy Masking -->
-                <button class="gallery-item" type="button" aria-label="View Privacy Masking fullscreen" title="View Privacy Masking fullscreen (Enter)" onclick="openLightbox('assets/privacy_mask.webp', 'Privacy Masking')">
+                <button class="gallery-item" type="button" data-src="assets/privacy_mask.webp" data-alt="Privacy Masking" aria-label="View Privacy Masking fullscreen" title="View Privacy Masking fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/privacy_mask.webp" alt="" aria-hidden="true" width="2442" height="1265">
                     </div>
@@ -132,7 +132,7 @@
                 </button>
 
                 <!-- Motion Zones -->
-                <button class="gallery-item" type="button" aria-label="View Motion Zones fullscreen" title="View Motion Zones fullscreen (Enter)" onclick="openLightbox('assets/motion_zones.webp', 'Motion Zones')">
+                <button class="gallery-item" type="button" data-src="assets/motion_zones.webp" data-alt="Motion Zones" aria-label="View Motion Zones fullscreen" title="View Motion Zones fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/motion_zones.webp" alt="" aria-hidden="true" width="2442" height="1265">
                     </div>
@@ -140,7 +140,7 @@
                 </button>
 
                 <!-- Still Images Config -->
-                <button class="gallery-item" type="button" aria-label="View Still Images Config fullscreen" title="View Still Images Config fullscreen (Enter)" onclick="openLightbox('assets/camera_config_still_images.webp', 'Still Images Config')">
+                <button class="gallery-item" type="button" data-src="assets/camera_config_still_images.webp" data-alt="Still Images Config" aria-label="View Still Images Config fullscreen" title="View Still Images Config fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/camera_config_still_images.webp" alt="" aria-hidden="true" width="2139" height="1211">
                     </div>
@@ -149,7 +149,7 @@
                 </button>
 
                 <!-- Notifications Config -->
-                <button class="gallery-item" type="button" aria-label="View Notifications Config fullscreen" title="View Notifications Config fullscreen (Enter)" onclick="openLightbox('assets/camera_config_notifications.webp', 'Notifications Config')">
+                <button class="gallery-item" type="button" data-src="assets/camera_config_notifications.webp" data-alt="Notifications Config" aria-label="View Notifications Config fullscreen" title="View Notifications Config fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/camera_config_notifications.webp" alt="" aria-hidden="true" width="2139" height="1211">
                     </div>
@@ -157,7 +157,7 @@
                 </button>
 
                 <!-- Text Overlay Config -->
-                <button class="gallery-item" type="button" aria-label="View Text Overlay Config fullscreen" title="View Text Overlay Config fullscreen (Enter)" onclick="openLightbox('assets/camera_config_text_overlay.webp', 'Text Overlay Config')">
+                <button class="gallery-item" type="button" data-src="assets/camera_config_text_overlay.webp" data-alt="Text Overlay Config" aria-label="View Text Overlay Config fullscreen" title="View Text Overlay Config fullscreen (Enter)">
                     <div class="card" style="padding: 0; overflow: hidden; box-shadow: var(--shadow-lg);">
                         <img decoding="async" loading="lazy" src="assets/camera_config_text_overlay.webp" alt="" aria-hidden="true" width="2139" height="1211">
                     </div>
@@ -175,7 +175,7 @@
         </div>
 
         <script>
-            // ⚡ Bolt: Cache DOM elements in interactive functions to avoid repeated traversals
+            // ⚡ Bolt: Cache DOM elements and use data attributes to avoid inline onclick handlers
             let cachedGalleryScrollContainer = null;
             let reduceMotionMedia = null;
             function scrollGallery(direction) {
@@ -191,6 +191,14 @@
                 const reduceMotion = reduceMotionMedia.matches;
                 container.scrollBy({ left: direction * scrollAmount, behavior: reduceMotion ? 'auto' : 'smooth' });
             }
+
+            // Event delegation for gallery items - single handler instead of 18 inline onclick
+            document.addEventListener('click', function(e) {
+                const galleryItem = e.target.closest('.gallery-item');
+                if (galleryItem && galleryItem.dataset.src) {
+                    openLightbox(galleryItem.dataset.src, galleryItem.dataset.alt);
+                }
+            });
         </script>
     </section>
 
