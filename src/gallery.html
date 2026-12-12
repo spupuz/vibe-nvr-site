@@ -166,10 +166,10 @@
                 </button>
             </div>
 
-            <button type="button" class="gallery-nav prev" onclick="scrollGallery(-1)" aria-label="Previous" title="Previous image">
+            <button type="button" class="gallery-nav prev" data-direction="-1" aria-label="Previous" title="Previous image">
                 <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
             </button>
-            <button type="button" class="gallery-nav next" onclick="scrollGallery(1)" aria-label="Next" title="Next image">
+            <button type="button" class="gallery-nav next" data-direction="1" aria-label="Next" title="Next image">
                 <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
             </button>
         </div>
@@ -197,6 +197,14 @@
                 const galleryItem = e.target.closest('.gallery-item');
                 if (galleryItem && galleryItem.dataset.src) {
                     openLightbox(galleryItem.dataset.src, galleryItem.dataset.alt);
+                }
+            });
+
+            // Event delegation for gallery nav buttons
+            document.addEventListener('click', function(e) {
+                const navBtn = e.target.closest('.gallery-nav');
+                if (navBtn && navBtn.dataset.direction) {
+                    scrollGallery(parseInt(navBtn.dataset.direction, 10));
                 }
             });
         </script>

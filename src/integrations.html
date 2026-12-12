@@ -22,29 +22,7 @@
                     </p>
                 </div>
                 <div style="position: relative; max-width: 100%;">
-                    <button type="button" class="btn code-copy-btn" aria-label="Copy Homepage config" title="Copy to clipboard"
-                            onclick="
-                                const commands = `- VibeNVR:\n  icon: mdi-cctv\n  href: http://your-vibenvr-ip:8080/\n  description: Video Surveillance\n  widget:\n    type: customapi\n    url: http://your-vibenvr-ip:8080/api/v1/homepage/stats\n    headers:\n      X-API-Key: &quot;your-api-token-here&quot;\n    method: GET\n    mappings:\n      - { field: cameras_online, label: Online }\n      - { field: events_today, label: Events (24h) }\n      - { field: storage_used_gb, label: Storage (GB) }\n      - { field: storage_total_gb, label: Total Disk (GB) }`;
-                                navigator.clipboard.writeText(commands).then(() => {
-                                    const icon = this.querySelector('ion-icon');
-                                    icon.setAttribute('name', 'checkmark-outline');
-                                    this.setAttribute('aria-label', 'Config copied');
-                                    this.setAttribute('title', 'Copied!');
-                                    const status = document.getElementById('copy-status-homepage');
-                                    if (status) status.textContent = 'Config copied to clipboard';
-                                    setTimeout(() => {
-                                        icon.setAttribute('name', 'copy-outline');
-                                        this.setAttribute('aria-label', 'Copy Homepage config');
-                                        this.setAttribute('title', 'Copy to clipboard');
-                                        if (status) status.textContent = '';
-                                    }, 2000);
-                                }).catch(() => {
-                                    this.setAttribute('aria-label', 'Copy failed');
-                                    this.setAttribute('title', 'Copy failed');
-                                    const status = document.getElementById('copy-status-homepage');
-                                    if (status) status.textContent = 'Copy failed';
-                                });
-                            ">
+                    <button type="button" class="btn code-copy-btn" data-action="copy" data-copy-target="#copy-status-homepage" data-copy-text="Copy Homepage config" data-copied-text="Config copied" data-failed-text="Copy failed" aria-label="Copy Homepage config" title="Copy to clipboard">
                         <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
                     </button>
                     <span id="copy-status-homepage" class="sr-only" aria-live="polite"></span>
@@ -127,29 +105,7 @@
                     </p>
                 </div>
                 <div style="position: relative; max-width: 100%;">
-                    <button type="button" class="btn code-copy-btn" aria-label="Copy REST API response" title="Copy to clipboard"
-                            onclick="
-                                const commands = `[\n  {\n    &quot;id&quot;: 1,\n    &quot;name&quot;: &quot;Front Door&quot;,\n    &quot;status&quot;: &quot;online&quot;\n  }\n]`;
-                                navigator.clipboard.writeText(commands).then(() => {
-                                    const icon = this.querySelector('ion-icon');
-                                    icon.setAttribute('name', 'checkmark-outline');
-                                    this.setAttribute('aria-label', 'Response copied');
-                                    this.setAttribute('title', 'Copied!');
-                                    const status = document.getElementById('copy-status-rest');
-                                    if (status) status.textContent = 'Response copied to clipboard';
-                                    setTimeout(() => {
-                                        icon.setAttribute('name', 'copy-outline');
-                                        this.setAttribute('aria-label', 'Copy REST API response');
-                                        this.setAttribute('title', 'Copy to clipboard');
-                                        if (status) status.textContent = '';
-                                    }, 2000);
-                                }).catch(() => {
-                                    this.setAttribute('aria-label', 'Copy failed');
-                                    this.setAttribute('title', 'Copy failed');
-                                    const status = document.getElementById('copy-status-rest');
-                                    if (status) status.textContent = 'Copy failed';
-                                });
-                            ">
+                    <button type="button" class="btn code-copy-btn" data-action="copy" data-copy-target="#copy-status-rest" data-copy-text="Copy REST API response" data-copied-text="Response copied" data-failed-text="Copy failed" aria-label="Copy REST API response" title="Copy to clipboard">
                         <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
                     </button>
                     <span id="copy-status-rest" class="sr-only" aria-live="polite"></span>

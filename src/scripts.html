@@ -1,6 +1,6 @@
 <!-- Lightbox Modal -->
-    <div id="lightbox" class="lightbox" onclick="if(event.target === this) closeLightbox()" role="dialog" aria-modal="true" aria-label="Image preview">
-        <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close image preview" title="Close image preview (Esc)">&times;</button>
+    <div id="lightbox" class="lightbox" data-close-on-backdrop="true" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button type="button" class="lightbox-close" data-action="close-lightbox" aria-label="Close image preview" title="Close image preview (Esc)">&times;</button>
         <img decoding="async" loading="lazy" class="lightbox-content" id="lightbox-img" alt="" width="1920" height="1080">
     </div>
 
@@ -36,6 +36,19 @@
                 lastFocusedElement = null;
             }
         }
+
+        // Event delegation for lightbox close button and backdrop click
+        document.addEventListener('click', function(e) {
+            const closeBtn = e.target.closest('[data-action="close-lightbox"]');
+            if (closeBtn) {
+                closeLightbox();
+                return;
+            }
+            const lightbox = e.target.closest('[data-close-on-backdrop="true"]');
+            if (lightbox && e.target === lightbox) {
+                closeLightbox();
+            }
+        });
 
         // Close on Escape key and handle Focus Trap for Lightbox
         document.addEventListener('keydown', function (event) {
@@ -216,7 +229,7 @@
             }
         })();
     </script>
-    <div class="nav-overlay" onclick="toggleMenu()"></div>
+    <div class="nav-overlay" data-action="close-menu"></div>
 
     <script>
         let mobileMenuLastFocusedElement = null;
@@ -301,6 +314,67 @@
                 }
                 closeMenu();
             });
+        });
+
+        // Event delegation for mobile menu toggle
+        document.addEventListener('click', function(e) {
+            const toggleBtn = e.target.closest('[data-action="toggle-menu"]');
+            if (toggleBtn) {
+                toggleMenu();
+            }
+        });
+
+        // Event delegation for nav overlay click (close menu on backdrop click)
+        document.addEventListener('click', function(e) {
+            const overlay = e.target.closest('[data-action="close-menu"]');
+            if (overlay) {
+                closeMenu();
+            }
+        });
+
+        // Event delegation for copy buttons
+        document.addEventListener('click', function(e) {
+            const copyBtn = e.target.closest('[data-action="copy"]');
+            if (copyBtn) {
+                const targetSelector = copyBtn.dataset.copyTarget;
+                const statusEl = targetSelector ? document.querySelector(targetSelector) : null;
+                const copyText = copyBtn.dataset.copyText || '';
+                const copiedText = copyBtn.dataset.copiedText || 'Copied!';
+                const failedText = copyBtn.dataset.failedText || 'Copy failed';
+                const icon = copyBtn.querySelector('ion-icon');
+
+                // Get the text to copy from the adjacent code-window
+                const codeWindow = copyBtn.parentElement.querySelector('.code-window');
+                let textToCopy = '';
+                if (codeWindow) {
+                    textToCopy = codeWindow.textContent.trim();
+                }
+
+                if (icon) icon.setAttribute('name', 'checkmark-outline');
+                copyBtn.setAttribute('aria-label', copiedText);
+                copyBtn.setAttribute('title', copiedText);
+                if (statusEl) statusEl.textContent = copiedText + ' to clipboard';
+
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    setTimeout(() => {
+                        if (icon) icon.setAttribute('name', 'copy-outline');
+                        copyBtn.setAttribute('aria-label', copyText);
+                        copyBtn.setAttribute('title', 'Copy to clipboard');
+                        if (statusEl) statusEl.textContent = '';
+                    }, 2000);
+                }).catch(() => {
+                    if (icon) icon.setAttribute('name', 'close-outline');
+                    copyBtn.setAttribute('aria-label', failedText);
+                    copyBtn.setAttribute('title', failedText);
+                    if (statusEl) statusEl.textContent = failedText;
+                    setTimeout(() => {
+                        if (icon) icon.setAttribute('name', 'copy-outline');
+                        copyBtn.setAttribute('aria-label', copyText);
+                        copyBtn.setAttribute('title', 'Copy to clipboard');
+                        if (statusEl) statusEl.textContent = '';
+                    }, 2000);
+                });
+            }
         });
 
         // Close menu on Escape key and handle Focus Trap
