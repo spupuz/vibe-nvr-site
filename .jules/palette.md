@@ -47,3 +47,7 @@
 ## 2026-11-11 - Remove generic alt text from Lightbox
 **Learning:** Using generic alt text like "Enlarged view" on expanded images deprives screen reader users of context.
 **Action:** Dynamically updated the alt attribute of the expanded image element to match the specific context or description of the thumbnail that was activated, and defaulted to an empty string to avoid generic fallbacks.
+
+## 2026-12-19 - Fix skipped heading levels without changing visuals
+**Learning:** Section subheadings in architecture, docs and roadmap used `<h4>` directly under `<h2>`, skipping `<h3>` and breaking the screen-reader heading outline. Because `style.css` only sets an explicit `font-size` for `h1`–`h3`, blindly renaming `h4` → `h3` enlarges those headings from the browser-default 1em to 1.5rem — a visual regression.
+**Action:** When promoting headings to fix hierarchy, add a scoped rule (e.g. `#section h3 { font-size: 1rem; }`) that pins the original size so semantics improve while the rendered design stays identical.
