@@ -1,0 +1,5 @@
+# https://vibenvr.org
+User-agent: *
+Allow: /
+
+Sitemap: https://vibenvr.org/sitemap.xml

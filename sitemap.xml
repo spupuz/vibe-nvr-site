@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vibenvr.org/</loc></loc>
+  <url><loc>https://vibenvr.org/docs/</loc></url>
+  <url><loc>https://vibenvr.org/docs/Home/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Installation/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Configuration/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Network/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Live-View-Streaming/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Storage-Profiles/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/API/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Access-Recovery/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Privacy-Masking/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Federation/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/System Architecture/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Troubleshooting/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Backups/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Camera-Event-Providers/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/AI-Detection/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/MQTT-Integration/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/External Integrations/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Camera Settings/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/MFA Trusted Devices/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/SSO &amp; OAuth Integration/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Users and Roles/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Resource Optimization/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/UniFi Protect/index.html</loc></url>
+  <url><loc>https://vibenvr.org/docs/Localization/index.html</loc></url>
+</urlset>
