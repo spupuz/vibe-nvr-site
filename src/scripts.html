@@ -147,33 +147,28 @@
             });
 
             function startAutoScroll() {
-                // ⚡ Bolt: Use requestAnimationFrame for scroll loop to sync with browser paint cycle
-                let lastScrollTime = 0;
+                // ⚡ Bolt: Use setTimeout instead of requestAnimationFrame for the ~3s scroll cadence,
+                // avoiding ~60fps main-thread wakeups while idle between scrolls.
                 const SCROLL_INTERVAL_MS = 3000;
                 const reduceMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
                 function scrollLoop() {
-                    const now = performance.now();
-                    if (now - lastScrollTime >= SCROLL_INTERVAL_MS) {
-                        lastScrollTime = now;
-                        
-                        if (!isPaused && isVisible && cachedItemWidth > 0) {
-                            const gap = 32; // 2rem gap
-                            const scrollAmount = cachedItemWidth + gap;
-                            const reduceMotion = reduceMotionMedia.matches;
+                    if (!isPaused && isVisible && cachedItemWidth > 0) {
+                        const gap = 32; // 2rem gap
+                        const scrollAmount = cachedItemWidth + gap;
+                        const reduceMotion = reduceMotionMedia.matches;
 
-                            // Use a small buffer (10px) to account for floating point inaccuracies
-                            if (galleryScroll.scrollLeft + cachedClientWidth >= cachedScrollWidth - 10) {
-                                galleryScroll.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-                            } else {
-                                galleryScroll.scrollBy({ left: scrollAmount, behavior: reduceMotion ? 'auto' : 'smooth' });
-                            }
+                        // Use a small buffer (10px) to account for floating point inaccuracies
+                        if (galleryScroll.scrollLeft + cachedClientWidth >= cachedScrollWidth - 10) {
+                            galleryScroll.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                        } else {
+                            galleryScroll.scrollBy({ left: scrollAmount, behavior: reduceMotion ? 'auto' : 'smooth' });
                         }
                     }
-                    scrollInterval = requestAnimationFrame(scrollLoop);
+                    scrollInterval = setTimeout(scrollLoop, SCROLL_INTERVAL_MS);
                 }
-                
-                scrollInterval = requestAnimationFrame(scrollLoop);
+
+                scrollInterval = setTimeout(scrollLoop, SCROLL_INTERVAL_MS);
             }
 
             startAutoScroll();
