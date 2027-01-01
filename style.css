@@ -218,6 +218,14 @@ h3 {
     font-size: 1.5rem;
 }
 
+/* ♿ Palette: these section subheadings use <h3> for a correct heading outline (h1 > h2 > h3,
+   never skipping a level). Keep their original compact size so the visual design is unchanged. */
+#architecture h3,
+#docs h3,
+#roadmap h3 {
+    font-size: 1rem;
+}
+
 p {
     margin-bottom: 1.5rem;
     color: var(--muted-foreground);
